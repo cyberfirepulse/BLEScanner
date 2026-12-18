@@ -8,7 +8,7 @@ Controleer in de firmware of de studentnode directe LoRa-pakketten uitzendt of z
 
 Open **GPS & Tracking → Open CSV** en kies [Lesroute-Bee.csv](examples/Lesroute-Bee.csv) uit de installatiemap. Speel de 61 gesimuleerde berichten af op 5×. Bij welk framenummer ontbreekt de GPS-fix? Kies **Lesroute** om twee teams te vergelijken. De online kaart is optioneel.
 
-![Routehistorie met een onderbreking in de GPS-ontvangst](media/history122.png)
+![Routehistorie met een onderbreking in de GPS-ontvangst](media/history123.png)
 
 ## Volg je eigen node
 
@@ -28,6 +28,10 @@ Voorbeeld van de uitgepakte gegevens. De veldnamen hangen af van je firmware en 
 ```json
 {"latitude":52.0002,"longitude":5.0,"fix":true,"battery_V":3.91}
 ```
+
+### Koppel een uplink aan een radioframe
+
+Dubbelklik in **LoRaWAN → Alle uplinks** op een mogelijke overeenkomst. Vergelijk DevAddr, FCnt modulo 65536 en FPort. De ontvangsttijden mogen maximaal 30 seconden verschillen en bekende frequenties minder dan 40 kHz. Na een nieuwe sessie kan het adres veranderen. Voor de kaart volstaat TTN.
 
 ## Directe LoRa
 

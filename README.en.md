@@ -2,15 +2,27 @@
 
 # BLE Scanner
 
-[Nederlands](README.md) · **English**　 | 　**CyberFirePulse**　 · 　Windows x64　 · 　v12.2.0
+[Nederlands](README.md) · **English**　 | 　**CyberFirePulse**　 · 　Windows x64　 · 　v12.3.0
 
-[![Download BLE Scanner EXE](media/exe.svg)](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.2.0/BLEScanner_12.2.0_Setup.exe) [![Download BLE Scanner MSI](media/msi.svg)](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.2.0/BLEScanner_12.2.0_Setup.msi)
+[![Download BLE Scanner EXE](media/exe.svg)](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.3.0/BLEScanner_12.3.0_Setup.exe) [![Download BLE Scanner MSI](media/msi.svg)](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.3.0/BLEScanner_12.3.0_Setup.msi)
 
-[SHA-256 EXE](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.2.0/BLEScanner_12.2.0_SHA256.txt) · [SHA-256 MSI](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.2.0/BLEScanner_12.2.0_MSI_SHA256.txt) · [Latest release](https://github.com/cyberfirepulse/BLEScanner/releases/latest) · [Release history](https://github.com/cyberfirepulse/BLEScanner/releases)
+[SHA-256 EXE](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.3.0/BLEScanner_12.3.0_SHA256.txt) · [SHA-256 MSI](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.3.0/BLEScanner_12.3.0_MSI_SHA256.txt) · [Latest release](https://github.com/cyberfirepulse/BLEScanner/releases/latest) · [Release history](https://github.com/cyberfirepulse/BLEScanner/releases)
 
 Follow a wireless sensor from radio activity to a measured value. Inspect BLE advertisements, decode direct LoRa packets and compare readings from MQTT or The Things Network. Use the scanner for IoT labs or to test your own devices.
 
-## New in 12.2 · GPS & Tracking
+## New in 12.3 · LoRaWAN
+
+Follow a sensor as it switches channels. Open **LoRa & IoT → LoRa-decoder → Start LoRa**, then **LoRaWAN → Alle uplinks**. Compare DevAddr, frame counter, FPort and time between messages. Switch to **Per apparaat** for the latest uplink per address.
+
+![LoRaWAN overview with simulated radio and TTN uplinks](media/LoRaWAN123.png)
+
+*Simulated devices. One reports no GPS fix and one has only been heard over the radio.*
+
+For your own TTN application, select **TTN verbinden…** and connect with read-only credentials. Select an uplink with coordinates and click **GPS & Tracking**. Double-click a row to inspect the message. [Set up a tracker](GPS.en.md)
+
+Radio identification is tentative. The scanner reads the low 16 bits of FCnt and does not verify the MIC. Encrypted GPS data requires application access. The scanner uses TTN decoded payloads and can also read JSON or a single 11-byte Cayenne LPP GPS record from TTN application bytes.
+
+## GPS & Tracking
 
 Follow several test nodes on one map. Open **GPS & Tracking → Lesroute** to compare two simulated teams without a radio or broker. Select a tracker and click **Volg** to keep it centred. Zoom with the mouse wheel or drag to explore.
 
@@ -52,7 +64,7 @@ Follow several test nodes on one map. Open **GPS & Tracking → Lesroute** to co
 
 Open **GPS & Tracking → Open CSV** and select the bundled **Lesroute-Bee.csv**. Click **Afspelen**, choose 1× to 10× or double-click a row to inspect that moment. Click **Live** to resume following new messages.
 
-![Offline replay paused just after Team A lost its GPS fix](media/history122.png)
+![Offline replay paused just after Team A lost its GPS fix](media/history123.png)
 
 *Find the row marked “Geen”. The route breaks when the fix is lost. The scanner estimates distance between consecutive valid positions using reception order.*
 
@@ -64,7 +76,7 @@ The in-memory history holds up to 4,000 messages per tracker for up to 100 track
 
 Choose the EXE for your Windows account or the MSI for administrator deployment. Install one edition. The full installation includes SDR libraries and utilities. SDRangel is optional. Run **Hardwarebeheer → Ontvangsttest** before changing a USB driver.
 
-The trial lasts 14 days. Saving measurements requires an active Licenty licence. Version 12.2.0 installs alongside 12.1.1. If an older updater encounters an SSL error, use the browser download. Stop if your browser shows a certificate warning. Windows does not automatically trust the self-signed CyberFirePulse certificate on the installers.
+The trial lasts 14 days. Saving measurements requires an active Licenty licence. Version 12.3.0 installs alongside 12.2.0. If an older updater encounters an SSL error, use the browser download. Stop if your browser shows a certificate warning. Windows does not automatically trust the self-signed CyberFirePulse certificate on the installers.
 
 ## Updates and support
 

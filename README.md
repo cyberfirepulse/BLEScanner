@@ -2,15 +2,27 @@
 
 # BLE Scanner
 
-**Nederlands** · [English](README.en.md)　 | 　**CyberFirePulse**　 · 　Windows x64　 · 　v12.2.0
+**Nederlands** · [English](README.en.md)　 | 　**CyberFirePulse**　 · 　Windows x64　 · 　v12.3.0
 
-[![Download BLE Scanner EXE](media/exe.svg)](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.2.0/BLEScanner_12.2.0_Setup.exe) [![Download BLE Scanner MSI](media/msi.svg)](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.2.0/BLEScanner_12.2.0_Setup.msi)
+[![Download BLE Scanner EXE](media/exe.svg)](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.3.0/BLEScanner_12.3.0_Setup.exe) [![Download BLE Scanner MSI](media/msi.svg)](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.3.0/BLEScanner_12.3.0_Setup.msi)
 
-[SHA-256 EXE](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.2.0/BLEScanner_12.2.0_SHA256.txt) · [SHA-256 MSI](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.2.0/BLEScanner_12.2.0_MSI_SHA256.txt) · [Nieuwste versie](https://github.com/cyberfirepulse/BLEScanner/releases/latest) · [Versiegeschiedenis](https://github.com/cyberfirepulse/BLEScanner/releases)
+[SHA-256 EXE](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.3.0/BLEScanner_12.3.0_SHA256.txt) · [SHA-256 MSI](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.3.0/BLEScanner_12.3.0_MSI_SHA256.txt) · [Nieuwste versie](https://github.com/cyberfirepulse/BLEScanner/releases/latest) · [Versiegeschiedenis](https://github.com/cyberfirepulse/BLEScanner/releases)
 
 Volg draadloze sensoren van radiosignaal tot meetwaarde. Bekijk BLE-advertenties, decodeer directe LoRa-berichten en vergelijk ze met sensorwaarden uit MQTT of The Things Network. Geschikt voor een IoT-practicum en voor het testen van eigen apparatuur.
 
-## Nieuw in 12.2 · GPS & Tracking
+## Nieuw in 12.3 · LoRaWAN
+
+Volg een sensor die tussen kanalen wisselt. Open **LoRa & IoT → LoRa-decoder → Start LoRa** en kies **LoRaWAN → Alle uplinks**. Vergelijk DevAddr, frameteller, FPort en de tijd tussen berichten. Kies **Per apparaat** voor de laatste uplink per adres.
+
+![LoRaWAN-overzicht met gesimuleerde radio- en TTN-berichten](media/LoRaWAN123.png)
+
+*Gesimuleerde apparaten. Eén tracker heeft geen GPS-fix en van één apparaat is alleen het radiosignaal ontvangen.*
+
+Kies **TTN verbinden…** en verbind je eigen TTN-applicatie met een leessleutel. Selecteer een uplink met coördinaten en klik op **GPS & Tracking**. Dubbelklik op een regel om de inhoud te bekijken. [Een tracker instellen](GPS.nl.md)
+
+Radioherkenning is een aanwijzing. De scanner leest de laagste 16 bits van FCnt en controleert de MIC niet. Voor versleutelde GPS-data heb je toegang tot de applicatie nodig. De scanner leest uitgepakte TTN-gegevens en herkent ook JSON of één Cayenne LPP GPS-veld van 11 bytes in de applicatiebytes van TTN.
+
+## GPS & Tracking
 
 Volg meerdere testnodes op één kaart. Open **GPS & Tracking → Lesroute** om zonder ontvanger of broker twee fictieve teams te vergelijken. Kies een tracker en klik op **Volg** om deze in beeld te houden. Zoom met het muiswiel of sleep de kaart.
 
@@ -52,7 +64,7 @@ Volg meerdere testnodes op één kaart. Open **GPS & Tracking → Lesroute** om 
 
 Kies **GPS & Tracking → Open CSV** en open de meegeleverde **Lesroute-Bee.csv**. Klik op **Afspelen**, kies 1× tot 10× of dubbelklik op een tabelrij om een tijdstip te bekijken. Met **Live** volg je weer nieuwe berichten.
 
-![Terugspelen op het lokale raster, kort nadat Team A de GPS-fix verloor](media/history122.png)
+![Terugspelen op het lokale raster, kort nadat Team A de GPS-fix verloor](media/history123.png)
 
 *Zoek de rij met “Geen”. Bij verlies van de GPS-fix onderbreekt de scanner de route. De afstand is een schatting tussen opeenvolgende geldige posities in volgorde van ontvangst.*
 
@@ -64,7 +76,7 @@ De historie blijft in het geheugen, met maximaal 4.000 berichten per tracker voo
 
 Kies de EXE voor je eigen Windows-account of de MSI voor installatie door een beheerder. Installeer één variant. De volledige installatie bevat de SDR-bibliotheken en hulpmiddelen. SDRangel is niet nodig. Test de ontvanger via **Hardwarebeheer → Ontvangsttest** voordat je de USB-driver wijzigt.
 
-De proefperiode duurt 14 dagen. Metingen opslaan vereist een actieve Licenty-licentie. Versie 12.2.0 staat naast 12.1.1. Bij een SSL-fout in een oude updater download je de nieuwe versie via je browser. Stop als de browser een certificaatwaarschuwing geeft. De installers zijn ondertekend met een eigen CyberFirePulse-certificaat dat Windows niet automatisch vertrouwt.
+De proefperiode duurt 14 dagen. Metingen opslaan vereist een actieve Licenty-licentie. Versie 12.3.0 staat naast 12.2.0. Bij een SSL-fout in een oude updater download je de nieuwe versie via je browser. Stop als de browser een certificaatwaarschuwing geeft. De installers zijn ondertekend met een eigen CyberFirePulse-certificaat dat Windows niet automatisch vertrouwt.
 
 ## Updates en ondersteuning
 

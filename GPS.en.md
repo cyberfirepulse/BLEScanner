@@ -8,7 +8,7 @@ First check the firmware on the student node. Does it send direct LoRa packets o
 
 Open **GPS & Tracking → Open CSV** and select [Lesroute-Bee.csv](examples/Lesroute-Bee.csv) from the installation folder. Play the 61 simulated messages at 5×. Which frame lost its GPS fix? Switch to **Lesroute** to compare two teams. The online map is optional.
 
-![Route history with a gap in GPS reception](media/history122.png)
+![Route history with a gap in GPS reception](media/history123.png)
 
 ## Track your node
 
@@ -28,6 +28,10 @@ Example decoded payload. Field names depend on your firmware and formatter.
 ```json
 {"latitude":52.0002,"longitude":5.0,"fix":true,"battery_V":3.91}
 ```
+
+### Match an uplink to a radio frame
+
+In **LoRaWAN → Alle uplinks**, double-click a possible match. Compare DevAddr, FCnt modulo 65536 and FPort. Reception times must be within 30 seconds and known frequencies less than 40 kHz apart. A session change can change the address. TTN alone is sufficient for the map.
 
 ## Direct LoRa
 
