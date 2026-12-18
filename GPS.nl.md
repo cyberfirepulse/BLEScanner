@@ -4,6 +4,16 @@
 
 Controleer in de firmware of de studentnode directe LoRa-pakketten uitzendt of zich aanmeldt bij een LoRaWAN-netwerk. De GPS-ontvanger moet een fix hebben en de firmware moet de coördinaten meesturen. Werk met een testapparaat en fictieve locaties. Houd sleutels en actuele locaties buiten screenshots.
 
+## Start zonder hardware
+
+Open **GPS & Tracking → Open CSV** en kies [Lesroute-Bee.csv](examples/Lesroute-Bee.csv) uit de installatiemap. Speel de 61 gesimuleerde berichten af op 5×. Bij welk framenummer ontbreekt de GPS-fix? Kies **Lesroute** om twee teams te vergelijken. De online kaart is optioneel.
+
+![Routehistorie met een onderbreking in de GPS-ontvangst](media/history122.png)
+
+## Volg je eigen node
+
+Open na het verbinden **GPS & Tracking**, selecteer je apparaat en klik op **Volg**. Gebruik voor directe LoRa een unieke id per zender. Bij TTN identificeren de applicatie-ID en apparaat-ID samen de tracker.
+
 ## LoRaWAN via The Things Network EU1
 
 1. Open het apparaat in de TTN Console. Controleer of een uplink verschijnt bij **Live data**. Zie je alleen ruwe bytes? Stel de uplink-payloadformatter in die bij de firmware hoort.

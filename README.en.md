@@ -2,13 +2,25 @@
 
 # BLE Scanner
 
-[Nederlands](README.md) · **English**　 | 　**CyberFirePulse**　 · 　Windows x64　 · 　v12.1.1
+[Nederlands](README.md) · **English**　 | 　**CyberFirePulse**　 · 　Windows x64　 · 　v12.2.0
 
-[![Download BLE Scanner EXE](media/exe.svg)](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.1.1/BLEScanner_12.1.1_Setup.exe) [![Download BLE Scanner MSI](media/msi.svg)](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.1.1/BLEScanner_12.1.1_Setup.msi)
+[![Download BLE Scanner EXE](media/exe.svg)](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.2.0/BLEScanner_12.2.0_Setup.exe) [![Download BLE Scanner MSI](media/msi.svg)](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.2.0/BLEScanner_12.2.0_Setup.msi)
 
-[SHA-256 EXE](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.1.1/BLEScanner_12.1.1_SHA256.txt) · [SHA-256 MSI](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.1.1/BLEScanner_12.1.1_MSI_SHA256.txt) · [Latest release](https://github.com/cyberfirepulse/BLEScanner/releases/latest) · [Release history](https://github.com/cyberfirepulse/BLEScanner/releases)
+[SHA-256 EXE](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.2.0/BLEScanner_12.2.0_SHA256.txt) · [SHA-256 MSI](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.2.0/BLEScanner_12.2.0_MSI_SHA256.txt) · [Latest release](https://github.com/cyberfirepulse/BLEScanner/releases/latest) · [Release history](https://github.com/cyberfirepulse/BLEScanner/releases)
 
 Follow a wireless sensor from radio activity to a measured value. Inspect BLE advertisements, decode direct LoRa packets and compare readings from MQTT or The Things Network. Use the scanner for IoT labs or to test your own devices.
+
+## New in 12.2 · GPS & Tracking
+
+Follow several test nodes on one map. Open **GPS & Tracking → Lesroute** to compare two simulated teams without a radio or broker. Select a tracker and click **Volg** to keep it centred. Zoom with the mouse wheel or drag to explore.
+
+![Two simulated teams on the live GPS map with speed, altitude, satellite count and battery voltage](media/map122.png)
+
+*Simulated routes. Map © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The local grid works offline. Enabling the map shares the viewed area with the tile service.*
+
+[Try the GPS lab](GPS.en.md) · [Download the sample CSV](https://raw.githubusercontent.com/cyberfirepulse/BLEScanner/main/examples/Lesroute-Bee.csv)
+
+## Sensor dashboard
 
 **Try it without a radio.** Open **Live dashboard → Onderwijs → Speel lesvoorbeeld**. Select `les/weer/buiten` in MQTT Explorer and double-click a message to inspect the payload. Open **Apparaten & tijdlijn** for the chart. The screenshots and menu labels below use the Dutch interface.
 
@@ -36,15 +48,23 @@ Follow a wireless sensor from radio activity to a measured value. Inspect BLE ad
 
 *The recording contains three “Hallo 866 MHz!” messages ten seconds apart. Play it from LoRa-decoder → Testbericht.*
 
-## Lab · LoRa Bee GPS tracker
+## Replay a route
 
-[Follow the lab with a sample payload](GPS.en.md) to check which fields your tracker sends. The scanner shows coordinates and time series. It has no built-in route map.
+Open **GPS & Tracking → Open CSV** and select the bundled **Lesroute-Bee.csv**. Click **Afspelen**, choose 1× to 10× or double-click a row to inspect that moment. Click **Live** to resume following new messages.
+
+![Offline replay paused just after Team A lost its GPS fix](media/history122.png)
+
+*Find the row marked “Geen”. The route breaks when the fix is lost. The scanner estimates distance between consecutive valid positions using reception order.*
+
+Connect your own node over direct LoRa with a UTF-8 JSON payload, MQTT or decoded TTN EU1 uplinks. Assign each transmitter a unique ID. Available fields depend on the firmware. [See the example payload and connection steps](GPS.en.md).
+
+The in-memory history holds up to 4,000 messages per tracker for up to 100 trackers. Export before closing the scanner. GPX and KML store route segments. CSV includes measurements and can be reopened. Export requires an active licence.
 
 ## Installation
 
 Choose the EXE for your Windows account or the MSI for administrator deployment. Install one edition. The full installation includes SDR libraries and utilities. SDRangel is optional. Run **Hardwarebeheer → Ontvangsttest** before changing a USB driver.
 
-The trial lasts 14 days. Saving measurements requires an active Licenty licence. Version 12.1.1 installs alongside 12.1.0. If an older updater encounters an SSL error, use the browser download. Stop if your browser shows a certificate warning. Windows does not automatically trust the self-signed CyberFirePulse certificate on the installers.
+The trial lasts 14 days. Saving measurements requires an active Licenty licence. Version 12.2.0 installs alongside 12.1.1. If an older updater encounters an SSL error, use the browser download. Stop if your browser shows a certificate warning. Windows does not automatically trust the self-signed CyberFirePulse certificate on the installers.
 
 ## Updates and support
 

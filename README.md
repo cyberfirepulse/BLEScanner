@@ -2,13 +2,25 @@
 
 # BLE Scanner
 
-**Nederlands** · [English](README.en.md)　 | 　**CyberFirePulse**　 · 　Windows x64　 · 　v12.1.1
+**Nederlands** · [English](README.en.md)　 | 　**CyberFirePulse**　 · 　Windows x64　 · 　v12.2.0
 
-[![Download BLE Scanner EXE](media/exe.svg)](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.1.1/BLEScanner_12.1.1_Setup.exe) [![Download BLE Scanner MSI](media/msi.svg)](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.1.1/BLEScanner_12.1.1_Setup.msi)
+[![Download BLE Scanner EXE](media/exe.svg)](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.2.0/BLEScanner_12.2.0_Setup.exe) [![Download BLE Scanner MSI](media/msi.svg)](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.2.0/BLEScanner_12.2.0_Setup.msi)
 
-[SHA-256 EXE](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.1.1/BLEScanner_12.1.1_SHA256.txt) · [SHA-256 MSI](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.1.1/BLEScanner_12.1.1_MSI_SHA256.txt) · [Nieuwste versie](https://github.com/cyberfirepulse/BLEScanner/releases/latest) · [Versiegeschiedenis](https://github.com/cyberfirepulse/BLEScanner/releases)
+[SHA-256 EXE](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.2.0/BLEScanner_12.2.0_SHA256.txt) · [SHA-256 MSI](https://github.com/cyberfirepulse/BLEScanner/releases/download/v12.2.0/BLEScanner_12.2.0_MSI_SHA256.txt) · [Nieuwste versie](https://github.com/cyberfirepulse/BLEScanner/releases/latest) · [Versiegeschiedenis](https://github.com/cyberfirepulse/BLEScanner/releases)
 
 Volg draadloze sensoren van radiosignaal tot meetwaarde. Bekijk BLE-advertenties, decodeer directe LoRa-berichten en vergelijk ze met sensorwaarden uit MQTT of The Things Network. Geschikt voor een IoT-practicum en voor het testen van eigen apparatuur.
+
+## Nieuw in 12.2 · GPS & Tracking
+
+Volg meerdere testnodes op één kaart. Open **GPS & Tracking → Lesroute** om zonder ontvanger of broker twee fictieve teams te vergelijken. Kies een tracker en klik op **Volg** om deze in beeld te houden. Zoom met het muiswiel of sleep de kaart.
+
+![Twee fictieve teams op de live GPS-kaart met snelheid, hoogte, satellieten en batterijspanning](media/map122.png)
+
+*Gesimuleerde routes. Kaart © [OpenStreetMap-bijdragers](https://www.openstreetmap.org/copyright). Het lokale raster werkt offline. Bij inschakeling van de kaart deelt de scanner het bekeken gebied met de kaartdienst.*
+
+[Volg het GPS-practicum](GPS.nl.md) · [Download de lesroute in CSV](https://raw.githubusercontent.com/cyberfirepulse/BLEScanner/main/examples/Lesroute-Bee.csv)
+
+## Sensordashboard
 
 **Eerst proberen zonder dongle?** Open **Live dashboard → Onderwijs → Speel lesvoorbeeld**. Selecteer in MQTT Explorer `les/weer/buiten`. Dubbelklik op een bericht om de volledige inhoud te bekijken. Open **Apparaten & tijdlijn** voor de grafiek.
 
@@ -36,15 +48,23 @@ Volg draadloze sensoren van radiosignaal tot meetwaarde. Bekijk BLE-advertenties
 
 *De ingebouwde opname levert drie keer ‘Hallo 866 MHz!’ met tien seconden tussenruimte. Probeer dit via LoRa-decoder → Testbericht.*
 
-## Practicum · LoRa Bee met GPS
+## Een route terugspelen
 
-[Volg het practicum met voorbeeldbericht](GPS.nl.md) en bekijk welke gegevens de tracker al doorgeeft. De scanner toont coördinaten en tijdreeksen. Een ingebouwde routekaart ontbreekt.
+Kies **GPS & Tracking → Open CSV** en open de meegeleverde **Lesroute-Bee.csv**. Klik op **Afspelen**, kies 1× tot 10× of dubbelklik op een tabelrij om een tijdstip te bekijken. Met **Live** volg je weer nieuwe berichten.
+
+![Terugspelen op het lokale raster, kort nadat Team A de GPS-fix verloor](media/history122.png)
+
+*Zoek de rij met “Geen”. Bij verlies van de GPS-fix onderbreekt de scanner de route. De afstand is een schatting tussen opeenvolgende geldige posities in volgorde van ontvangst.*
+
+Sluit je eigen node aan via directe LoRa met UTF-8-JSON, MQTT of uitgepakte TTN EU1-uplinks. Geef elke zender een unieke ID. De beschikbare velden hangen af van de firmware. [Bekijk het voorbeeldbericht en de verbindingsstappen](GPS.nl.md).
+
+De historie blijft in het geheugen, met maximaal 4.000 berichten per tracker voor 100 trackers. Exporteer vóór afsluiten. GPX en KML bewaren routesegmenten. CSV bevat ook de meetwaarden en kan opnieuw worden geopend. Export vereist een actieve licentie.
 
 ## Installatie
 
 Kies de EXE voor je eigen Windows-account of de MSI voor installatie door een beheerder. Installeer één variant. De volledige installatie bevat de SDR-bibliotheken en hulpmiddelen. SDRangel is niet nodig. Test de ontvanger via **Hardwarebeheer → Ontvangsttest** voordat je de USB-driver wijzigt.
 
-De proefperiode duurt 14 dagen. Metingen opslaan vereist een actieve Licenty-licentie. Versie 12.1.1 staat naast 12.1.0. Bij een SSL-fout in een oude updater download je de nieuwe versie via je browser. Stop als de browser een certificaatwaarschuwing geeft. De installers zijn ondertekend met een eigen CyberFirePulse-certificaat dat Windows niet automatisch vertrouwt.
+De proefperiode duurt 14 dagen. Metingen opslaan vereist een actieve Licenty-licentie. Versie 12.2.0 staat naast 12.1.1. Bij een SSL-fout in een oude updater download je de nieuwe versie via je browser. Stop als de browser een certificaatwaarschuwing geeft. De installers zijn ondertekend met een eigen CyberFirePulse-certificaat dat Windows niet automatisch vertrouwt.
 
 ## Updates en ondersteuning
 

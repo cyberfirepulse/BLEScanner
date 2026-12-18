@@ -4,6 +4,16 @@
 
 First check the firmware on the student node. Does it send direct LoRa packets or join a LoRaWAN network? A GPS receiver must have a fix and the firmware must include the coordinates. Use a test device with simulated coordinates. Keep live locations and keys out of screenshots.
 
+## Start without hardware
+
+Open **GPS & Tracking → Open CSV** and select [Lesroute-Bee.csv](examples/Lesroute-Bee.csv) from the installation folder. Play the 61 simulated messages at 5×. Which frame lost its GPS fix? Switch to **Lesroute** to compare two teams. The online map is optional.
+
+![Route history with a gap in GPS reception](media/history122.png)
+
+## Track your node
+
+Once connected, open **GPS & Tracking**, select your device and click **Volg**. Use a unique id for each direct LoRa node. For TTN, the application and device IDs identify the tracker.
+
 ## LoRaWAN via The Things Network EU1
 
 1. Open the device in the TTN Console. Confirm an uplink appears in **Live data**. Configure the correct uplink payload formatter for your firmware if only raw bytes appear.
